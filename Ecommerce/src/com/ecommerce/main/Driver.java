@@ -13,7 +13,7 @@ import com.ecommerce.exception.WrongInputException;
 public class Driver {
 
 	static {
-		System.out.println("********Ecommerce Application********");
+		System.out.println("******** Ecommerce Application********");
 	}
 
 	public static void main(String args[]) {

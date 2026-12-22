@@ -34,7 +34,7 @@ public class ProductRepository {
 	// search by id
 	public static Product findById(String id) {
 		for (Product p : products) {
-			if (p.getProductId().equalsIgnoreCase(id)) {
+			if (p.getProductId().equalsIgnoreCase(id)) { // if i have 2 lakh product -- sir  --> it can be done
 				return p;
 			}
 		}

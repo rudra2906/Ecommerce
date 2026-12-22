@@ -14,11 +14,11 @@ public class CartItem {
 	private int quantity;
 	private double totalPrice;
 
-	public CartItem(String productId, String productName, double price, int quantity, double totalPrice) {
+	public CartItem(String productId, String productName, double price, int quantity) {
 		this.productId = productId;
 		this.productName = productName;
 		this.price = price;
-		this.quantity = quantity;
+		setQuantity(quantity);
 
 	}
 
@@ -39,7 +39,7 @@ public class CartItem {
 	}
 
 	public double getTotalPrice() {
-		return totalPrice;
+		return price * quantity;
 	}
 
 	public void setQuantity(int quantity) {

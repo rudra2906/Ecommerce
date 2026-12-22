@@ -24,9 +24,11 @@ public class ProductService {
 			System.out.println("Enter price of the product:");
 			double price = sc.nextDouble();
 			sc.nextLine();
+
 			System.out.println("Enter quantity of product: ");
 			int quantity = sc.nextInt();
 			sc.nextLine();
+
 			System.out.println("Enter brand of product: ");
 			String brand = sc.nextLine();
 
@@ -49,9 +51,9 @@ public class ProductService {
 		try {
 			ProductRepository.viewAllProduct();
 		} catch (ProductNotFoundException e) {
-			System.out.println(e.getMessage());
+			System.out.println("[Error] " + e.getMessage());
 		} catch (Exception e) {
-			System.out.println(e.getMessage());
+			System.out.println("[Error] " + e.getMessage());
 		}
 	}
 

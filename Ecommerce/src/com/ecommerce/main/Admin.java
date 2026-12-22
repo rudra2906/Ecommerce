@@ -3,11 +3,13 @@ package com.ecommerce.main;
 /**
  * Admin Service contains the options which will be selected by the Admin
  */
-import java.util.*;
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
 import com.ecommerce.exception.NegativeValueException;
 import com.ecommerce.exception.ProductNotFoundException;
 import com.ecommerce.exception.WrongInputException;
+import com.ecommerce.service.CustomerService;
 import com.ecommerce.service.ProductService;
 
 public class Admin {
@@ -37,6 +39,7 @@ public class Admin {
 					break;
 				default:
 					System.out.println("Invalid choice. please enter 1 or 2.");
+
 				}
 			} catch (InputMismatchException e) {
 				System.out.println("Please enter a valid Number.");
@@ -81,7 +84,7 @@ public class Admin {
 					p.searchProductsByPriceRange(sc);
 					break;
 				case 0:
-					System.out.println("Back to product menu");
+					System.out.println("Back to admin menu");
 					running = false;
 					break;
 				default:
@@ -93,10 +96,10 @@ public class Admin {
 				sc.nextLine();
 			} catch (ProductNotFoundException e) {
 				System.out.println(e.getMessage() + " [Error Code:] " + e.getErrorCode());
-				sc.nextLine();
+
 			} catch (Exception e) {
 				System.out.println("[Unexpected Error]");
-				sc.nextLine();
+
 			}
 		}
 	}
@@ -104,6 +107,8 @@ public class Admin {
 	public void adminService(Scanner sc) {
 
 		ProductService p = new ProductService();
+		CustomerService customerService = new CustomerService();
+
 		boolean running = true;
 
 		while (running) {
@@ -113,6 +118,8 @@ public class Admin {
 			System.out.println("3. Search Product");
 			System.out.println("4. Update Product");
 			System.out.println("5. Delete Product");
+			System.out.println("6. View Customers");
+			System.out.println("7. View All Orders");
 			System.out.println("0. Exit");
 			System.out.println("\n***************");
 			System.out.print("Enter your choice: ");
@@ -138,13 +145,21 @@ public class Admin {
 					p.deleteProduct(sc);
 
 					break;
+				case 6:
+					customerService.viewAllCustomer();
+
+					break;
+				case 7:
+
+					System.out.println("We are working on it....");
+
+					break;
 				case 0:
 					System.out.println("Back to main menu");
 					running = false;
 					break;
 				default:
 					System.out.println("Invalid choice. Please enter a number from 0 to 5.");
-					break;
 
 				}
 
